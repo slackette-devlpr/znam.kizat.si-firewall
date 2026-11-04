@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Znam — oblikovni žetoni (design tokens)
+   Vse barve, tipografija, razmiki in zaobljenosti so tu, na enem mestu.
+   Svetli in temni način zamenjata samo vrednosti.
+   ========================================================================== */
+
+:root {
+  /* Barve — svetli način */
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --text-secondary: #6b6b66;
+  --border: #e6e6e0;
+  --accent: #3b5bff;
+  --accent-hover: #2f49d6;
+  --accent-pressed: #2640bf;
+  --accent-soft: #e8ecff;
+  --accent-soft-hover: #dce3fb;
+  --on-accent: #ffffff;
+  --success: #2e9e6b;
+  --error: #d64545;
+  --error-soft: #fbeaea;
+  --success-soft: #e7f5ef;
+  --success-soft-hover: #d6ece0;
+  --error-soft-hover: #f6dcdc;
+
+  /* Grafi — barvna paleta nizov podatkov */
+  --chart-1: var(--accent);
+  --chart-2: #e07a5f;
+  --chart-3: #2e9e6b;
+  --chart-4: #8e6cce;
+  --chart-5: #d2a12e;
+  --chart-6: #3887a8;
+
+  color-scheme: light;
+
+  /* Tipografija */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Velikost pisave / višina vrstice (telefon) */
+  --fs-h1: 28px;
+  --lh-h1: 34px;
+  --fs-h2: 22px;
+  --lh-h2: 28px;
+  --fs-h3: 18px;
+  --lh-h3: 24px;
+  --fs-body: 16px;
+  --lh-body: 24px;
+  --fs-small: 14px;
+  --lh-small: 20px;
+  --fs-note: 12px;
+  --lh-note: 16px;
+
+  /* Razmiki (osnovna enota 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Zaobljenost */
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-panel: 24px;
+  --radius-full: 9999px;
+
+  /* Postavitev */
+  --max-width: 480px;
+  --gutter: var(--space-4);
+  --btn-height: 52px;
+  --topbar-height: 52px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --surface: #1c1c1e;
+  --text: #f2f2f0;
+  --text-secondary: #a0a09a;
+  --border: #2c2c30;
+  --accent: #6b83ff;
+  --accent-hover: #8296ff;
+  --accent-pressed: #5a6fe0;
+  --accent-soft: #1e2440;
+  --accent-soft-hover: #272e52;
+  --success: #4cc38a;
+  --error: #ff6b6b;
+  --error-soft: #3a2323;
+  --success-soft: #14301f;
+  --success-soft-hover: #1a3d28;
+  --error-soft-hover: #472b2b;
+
+  /* Grafi — barvna paleta nizov podatkov */
+  --chart-1: var(--accent);
+  --chart-2: #f08a6f;
+  --chart-3: #4cc38a;
+  --chart-4: #a88ce0;
+  --chart-5: #e0b64f;
+  --chart-6: #5ba3c4;
+
+  color-scheme: dark;
+}

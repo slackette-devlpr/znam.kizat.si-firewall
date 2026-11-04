@@ -1,0 +1,117 @@
+/* Domov in naslovi strani. */
+
+.home-hero {
+  padding-bottom: var(--space-6);
+}
+
+.home-hero__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  margin-bottom: var(--space-2);
+}
+
+.home-hero__subtitle {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+}
+
+.study-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  text-align: left;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  cursor: pointer;
+  margin-bottom: var(--space-8);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .study-card:hover {
+    border-color: var(--accent);
+  }
+}
+
+.study-card:active {
+  background-color: var(--accent-soft);
+}
+
+.study-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.study-card__eyebrow {
+  font-size: var(--fs-note);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.study-card__title {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.study-card__chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.home-section {
+  margin-bottom: var(--space-8);
+}
+
+.home-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.home-section__title {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.home-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  padding: var(--space-2);
+}
+
+.page-title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  margin-bottom: var(--space-4);
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.page-head .page-title {
+  margin-bottom: 0;
+}

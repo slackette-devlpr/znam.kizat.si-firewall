@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Gumbi
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
+  min-height: 48px;
+  height: var(--btn-height);
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-card);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease-out, color 120ms ease-out,
+    transform 120ms ease-out;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn--primary {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+.btn--primary:active {
+  background-color: var(--accent-pressed);
+  transform: scale(0.98);
+}
+
+.btn--secondary {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .btn--secondary:hover {
+    background-color: var(--accent-soft-hover);
+  }
+}
+
+.btn--secondary:active {
+  background-color: var(--accent-soft-hover);
+  transform: scale(0.98);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--sm {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  font-size: var(--fs-small);
+}
+
+.btn--tertiary {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .btn--tertiary:hover {
+    background-color: var(--accent-soft);
+  }
+}
+
+.btn--tertiary:active {
+  background-color: var(--accent-soft);
+  transform: scale(0.98);
+}
+
+.btn--danger {
+  background-color: transparent;
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+@media (hover: hover) {
+  .btn--danger:hover {
+    background-color: var(--error-soft);
+  }
+}
+
+.btn--danger:active {
+  transform: scale(0.98);
+}

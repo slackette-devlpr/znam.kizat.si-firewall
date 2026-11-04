@@ -1,0 +1,125 @@
+/* Nastavitve. */
+
+.settings-section {
+  margin-bottom: var(--space-8);
+}
+
+.settings-section__title {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  margin-bottom: var(--space-3);
+}
+
+.settings-section__title--ai {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.settings-section__title-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.settings-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  font-size: var(--fs-body);
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--border);
+}
+
+.settings-row--action {
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .settings-row--action:hover {
+    background-color: var(--accent-soft);
+  }
+}
+
+.settings-row__title {
+  font-weight: 500;
+}
+
+.settings-row__value {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.settings-row__icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* Kratek opis pod kartico (npr. pojasnilo AI kreditov). */
+.settings-note {
+  margin-top: var(--space-3);
+  padding: 0 var(--space-1);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+}
+
+.settings-note p + p {
+  margin-top: var(--space-2);
+}
+
+/* Vsebina pogovornega okna o zasebnosti. Skladno s kartico auth-card. */
+.settings-privacy {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.settings-privacy h3 {
+  margin-bottom: var(--space-1);
+  color: var(--text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 600;
+}
+
+.settings-privacy p {
+  margin: 0;
+}
+
+.settings-privacy p + p {
+  margin-top: var(--space-2);
+}
+
+.settings-privacy a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pwsheet__error {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--error);
+  margin-bottom: var(--space-2);
+}

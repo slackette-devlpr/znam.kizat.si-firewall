@@ -1,0 +1,171 @@
+.chatitem--skeleton {
+  pointer-events: none;
+}
+
+.chatitem--skeleton:hover {
+  border-color: var(--border);
+}
+
+.skeleton--title {
+  width: 62%;
+  height: var(--lh-small);
+}
+
+.skeleton--time {
+  flex-shrink: 0;
+  width: 44px;
+  height: var(--lh-note);
+}
+
+.skeleton--preview {
+  position: relative;
+  display: block;
+  width: 65%;
+  height: var(--lh-small);
+  margin-top: 2px;
+  background-color: transparent;
+  animation: none;
+}
+
+.skeleton--preview::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-full);
+  background-color: var(--border);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.chatgroup--skeleton .chatlist > li:nth-child(3n + 2) .skeleton--preview {
+  width: 45%;
+}
+
+.chatgroup--skeleton .chatlist > li:nth-child(3n) .skeleton--preview {
+  width: 55%;
+}
+
+.skeleton--group-title {
+  display: block;
+  width: 14%;
+  max-width: 80px;
+  height: var(--lh-note);
+}
+
+.skeleton--intro {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  height: var(--lh-small);
+}
+
+/* Zgodovina pogovorov — razdeljena po dnevih z lepljivimi naslovi. */
+.chatgroup + .chatgroup {
+  margin-top: var(--space-4);
+}
+
+.chatgroup__title {
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-2);
+  font-size: var(--fs-note);
+  font-weight: 600;
+  line-height: var(--lh-note);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.chatlist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chatitem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(var(--space-3) * 2 + var(--lh-small) * 2 + 4px);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .chatitem:hover {
+    border-color: var(--accent);
+  }
+}
+
+.chatitem__hit {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  padding: var(--space-3) var(--space-3);
+  padding-right: var(--space-1);
+  border: none;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chatitem__hit:disabled {
+  cursor: default;
+}
+
+.chatitem__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.chatitem__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-small);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatitem__time {
+  flex-shrink: 0;
+  font-size: var(--fs-note);
+  line-height: var(--lh-note);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chatitem__preview {
+  margin: 2px 0 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chatitem__options {
+  flex-shrink: 0;
+  margin-right: var(--space-2);
+}
+
+.tutor__empty {
+  margin: var(--space-6) 0;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+}
+
+/* Klepet */

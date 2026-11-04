@@ -1,0 +1,33 @@
+.landing-skeleton__btn {
+  background-color: var(--border);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.landing-skeleton .hero__badge {
+  background-color: var(--border);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.landing-skeleton .hero__badge .skeleton--text {
+  background-color: var(--surface);
+}
+
+.landing-skeleton .btn {
+  background-color: var(--border);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.landing-skeleton__demo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-panel);
+}
+
+.landing-skeleton .authbar .btn {
+  color: transparent;
+}

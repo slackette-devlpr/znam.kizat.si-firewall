@@ -1,0 +1,327 @@
+/* Postavitev aplikacije, zgornja vrstica in ikonski gumbi. */
+
+.app {
+  min-height: 100dvh;
+}
+
+.app__main {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  padding-top: var(--topbar-height);
+  padding-top: calc(var(--topbar-height) + env(safe-area-inset-top));
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+}
+
+.page-transition--forward {
+  animation: page-enter-forward 220ms ease-out;
+}
+
+.page-transition--back {
+  animation: page-enter-back 220ms ease-out;
+}
+
+@keyframes page-enter-forward {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes page-enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition--forward,
+  .page-transition--back {
+    animation: none;
+  }
+}
+
+.page {
+  padding-top: var(--space-6);
+}
+
+.apptopbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top);
+}
+
+.apptopbar__inner {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: calc(var(--topbar-height) - 1px);
+  padding: 0 var(--gutter);
+}
+
+.apptopbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.apptopbar__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Krediti v zgornji vrstici in mehurček, ki se odpre navzdol. */
+.apptopbar__credits {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.credits-popover {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  animation: credits-pop-in 160ms ease-out;
+}
+
+.credits-popover--closing {
+  animation: credits-pop-out 160ms ease-out forwards;
+}
+
+.credits-popover__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.credits-popover__title svg {
+  color: var(--accent);
+}
+
+.credits-popover__desc {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+}
+
+.credits-popover__next {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text);
+}
+
+.credits-popover__next strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@keyframes credits-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes credits-pop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .icon-btn:hover {
+    background-color: var(--accent-soft);
+  }
+
+  .deckcard__options:hover,
+  .deck-hero__options:hover,
+  .flashcard__options:hover,
+  .chatitem__options:hover,
+  .deck-hero__back:hover,
+  .tutor__back:hover,
+  .practice__exit:hover {
+    background-color: transparent;
+    transform: scale(1.08);
+  }
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn--small {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* Zaslon za nalaganje / napako pri branju baze. */
+.app-state {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.app-state__text {
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  max-width: 320px;
+}
+
+/* Skeletni zaslon aplikacije (nalaganje kompletov). Postavitev uporablja
+   enake razrede kot prava aplikacija, da se dimenzije natančno ujemajo. */
+.app-loading {
+  min-height: 100dvh;
+}
+
+.app-loading .deckcard {
+  pointer-events: none;
+}
+
+.app-loading__tokens {
+  min-width: 88px;
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: transparent;
+}
+
+.app-loading__button {
+  background-color: var(--border);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.app-loading__name {
+  width: 62%;
+  height: var(--lh-h3);
+}
+
+.app-loading__meta {
+  width: 40%;
+  height: var(--lh-small);
+}
+
+.app-loading__bar {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.app-loading__play {
+  flex-shrink: 0;
+  background-color: var(--border);
+  color: transparent;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.app-loading .tabbar__indicator {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* Edini vrtljivi krog za nalaganje (Spinner.jsx). */
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spinner__ring {
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spinner-spin 800ms linear infinite;
+}
+
+.spinner__ring--sm {
+  width: 14px;
+  height: 14px;
+}
+
+.spinner__ring--md {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+}
+
+.spinner__label {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+@keyframes spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

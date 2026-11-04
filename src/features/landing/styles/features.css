@@ -1,0 +1,204 @@
+.features__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 220px;
+  padding: var(--space-6);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.feature--featured {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .feature:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+}
+
+.feature__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-input);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+}
+
+.feature--featured .feature__icon {
+  background-color: var(--surface);
+}
+
+.feature__num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.25;
+  transition: opacity 200ms ease-out;
+}
+
+@media (hover: hover) {
+  .feature:hover .feature__icon {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    transform: scale(1.05);
+  }
+
+  .feature:hover .feature__num {
+    opacity: 0.55;
+  }
+}
+
+.feature__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.feature__text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+}
+
+/* Mini prikazi znotraj kartic */
+.fvisual {
+  position: relative;
+  display: block;
+  margin-top: auto;
+  align-self: flex-end;
+  width: 96px;
+  height: 68px;
+  pointer-events: none;
+}
+
+.fvisual__card {
+  position: absolute;
+  width: 54px;
+  height: 44px;
+  border-radius: var(--radius-input);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+
+.fvisual__card--1 { bottom: 0; left: 0; }
+.fvisual__card--2 { bottom: 8px; left: 22px; opacity: 0.85; }
+.fvisual__card--3 { bottom: 16px; left: 44px; opacity: 0.55; }
+
+.fvisual__bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--accent-soft);
+  overflow: hidden;
+}
+
+.fvisual__bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background-color: var(--accent);
+}
+
+.fvisual__bar:nth-child(1) { top: 0; }
+.fvisual__bar:nth-child(1)::after { width: 82%; }
+.fvisual__bar:nth-child(2) { top: 24px; }
+.fvisual__bar:nth-child(2)::after { width: 55%; }
+.fvisual__bar:nth-child(3) { top: 48px; }
+.fvisual__bar:nth-child(3)::after { width: 70%; }
+
+.fvisual__bubble {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  width: 68px;
+  height: 46px;
+  border-radius: var(--radius-input);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.fvisual__bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-soft);
+  border-right: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.fvisual__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.fvisual__avatar {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background-color: var(--accent);
+}
+
+.fvisual__avatar--1 { left: 0; }
+.fvisual__avatar--2 { left: 22px; background-color: var(--accent-soft); }
+.fvisual__avatar--3 { left: 44px; background-color: var(--accent-hover); }
+
+.feature--featured .fvisual {
+  width: 120px;
+  height: 84px;
+}
+
+.feature--featured .fvisual__card {
+  width: 72px;
+  height: 56px;
+}
+
+.feature--featured .fvisual__card--2 { bottom: 10px; left: 26px; }
+.feature--featured .fvisual__card--3 { bottom: 20px; left: 52px; }
+
+/* Brezplačno */

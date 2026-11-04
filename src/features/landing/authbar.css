@@ -1,0 +1,42 @@
+/* Pripeta vrstica za prijavo in registracijo. */
+
+.authbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.authbar__inner {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+}
+
+.authbar .btn {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .authbar {
+      background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+      backdrop-filter: blur(16px) saturate(140%);
+    }
+  }
+}
+
+@media (min-width: 640px) {
+  .authbar {
+    display: none;
+  }
+}

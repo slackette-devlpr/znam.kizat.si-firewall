@@ -1,0 +1,453 @@
+/* Vadba s flashcardi: kartica z obračanjem, odgovori in zaključek. */
+
+.practice {
+  min-height: 100dvh;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--gutter)
+    calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.practice__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.practice__top .icon-btn {
+  margin-left: calc(-1 * var(--space-2));
+}
+
+.practice__progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.practice .progress__bar {
+  background-color: var(--deck-accent, var(--accent));
+}
+
+.practice .practice-done .btn--primary {
+  background-color: var(--deck-accent, var(--accent));
+  color: var(--on-accent);
+}
+
+@media (hover: hover) {
+  .practice .practice-done .btn--primary:hover {
+    background-color: color-mix(in srgb, var(--deck-accent, var(--accent)), #000 14%);
+  }
+}
+
+.practice .practice-done .btn--primary:active {
+  background-color: color-mix(in srgb, var(--deck-accent, var(--accent)), #000 22%);
+}
+
+[data-theme='dark'] .practice .practice-done .btn--primary:hover {
+  background-color: color-mix(in srgb, var(--deck-accent, var(--accent)), #fff 14%);
+}
+
+[data-theme='dark'] .practice .practice-done .btn--primary:active {
+  background-color: color-mix(in srgb, var(--deck-accent, var(--accent)), #fff 22%);
+}
+
+.practice__count {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 44px;
+  text-align: right;
+}
+
+.practice__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+}
+
+.practice__hint {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  text-align: center;
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+/* Kartica: prihod, odhod in 3D obračanje. */
+
+.practice-card {
+  width: 100%;
+  perspective: 1200px;
+  animation: practice-in 260ms ease-out;
+}
+
+.practice-card--leaving {
+  animation: practice-out 220ms ease-in forwards;
+}
+
+@keyframes practice-in {
+  from {
+    opacity: 0;
+    transform: translateX(48px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes practice-out {
+  to {
+    opacity: 0;
+    transform: translateX(-48px) rotate(-2deg);
+  }
+}
+
+.card3d {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card3d__inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card3d--flipped .card3d__inner {
+  transform: rotateY(180deg);
+}
+
+.card3d__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+}
+
+.card3d__face--front {
+  background-color: var(--surface);
+}
+
+.card3d__face--back {
+  background-color: var(--accent-soft);
+  transform: rotateY(180deg);
+}
+
+.card3d__text {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.card3d__eyebrow {
+  display: block;
+  color: var(--accent);
+  font-size: var(--fs-note);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card3d__face--back .card3d__eyebrow {
+  color: var(--success);
+}
+
+.cloze-gap {
+  display: inline-block;
+  min-width: 3.5em;
+  border-bottom-style: dashed;
+}
+
+/* Gumbi za odgovor. */
+
+.practice__actions {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+.practice__actions--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.practice-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 120ms ease-out, transform 120ms ease-out,
+    background-color 120ms ease-out;
+}
+
+.practice-btn:active {
+  transform: scale(0.96);
+}
+
+.practice-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.practice-btn--well {
+  background-color: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.practice-btn--ok {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.practice-btn--poor {
+  background-color: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+@media (hover: hover) {
+  .practice-btn--well:hover {
+    background-color: var(--success-soft-hover);
+  }
+  .practice-btn--ok:hover {
+    background-color: var(--accent-soft-hover);
+  }
+  .practice-btn--poor:hover {
+    background-color: var(--error-soft-hover);
+  }
+}
+
+/* Zaključek vadbe. */
+
+.practice-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding: var(--space-6) 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 420px;
+}
+
+.practice-done__burst {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+.practice-done__ring {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
+}
+
+.practice-done__ring-bg {
+  fill: none;
+  stroke: var(--success-soft);
+  stroke-width: 8;
+}
+
+.practice-done__ring-arc {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 264;
+  stroke-dashoffset: 264;
+  transform: rotate(-90deg);
+  transform-origin: 48px 48px;
+  animation: ring-draw 620ms cubic-bezier(0.4, 0, 0.2, 1) 120ms forwards;
+}
+
+.practice-done__ring-check {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: ring-draw 340ms cubic-bezier(0.4, 0, 0.2, 1) 560ms forwards;
+}
+
+.practice-confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background-color: var(--color, var(--accent));
+  opacity: 0;
+  pointer-events: none;
+  animation: confetti-burst 1.3s cubic-bezier(0.16, 0.84, 0.44, 1) var(--delay, 0ms) forwards;
+}
+
+.practice-confetti--round {
+  border-radius: 50%;
+}
+
+.practice-done__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  margin-top: calc(-1 * var(--space-2));
+  animation: done-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) 680ms backwards;
+}
+
+.practice-done__stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-1) 0 var(--space-2);
+}
+
+.practice-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-input);
+  animation: done-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.practice-stat:nth-child(1) {
+  animation-delay: 820ms;
+}
+
+.practice-stat:nth-child(2) {
+  animation-delay: 900ms;
+}
+
+.practice-stat:nth-child(3) {
+  animation-delay: 980ms;
+}
+
+.practice-stat__value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+}
+
+.practice-stat__label {
+  font-size: var(--fs-note);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.25;
+}
+
+.practice-stat--up {
+  background-color: var(--success-soft);
+}
+
+.practice-stat--up .practice-stat__value {
+  color: var(--success);
+}
+
+.practice-stat--down {
+  background-color: var(--error-soft);
+}
+
+.practice-stat--down .practice-stat__value {
+  color: var(--error);
+}
+
+.practice-stat--same {
+  background-color: var(--accent-soft);
+}
+
+.practice-stat--same .practice-stat__value {
+  color: var(--accent);
+}
+
+.practice-done__cta {
+  width: 100%;
+  animation: done-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms backwards;
+}
+
+@keyframes ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(1);
+  }
+}
+
+@keyframes done-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Izbira vadbe: težavnost in število flashcardov. */
+

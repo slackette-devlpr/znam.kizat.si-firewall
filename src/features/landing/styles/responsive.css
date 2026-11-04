@@ -1,0 +1,99 @@
+/* Prikaz ob drsenju */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 400ms ease-out, transform 400ms ease-out;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.features__grid .feature:nth-child(2) { transition-delay: 70ms; }
+.features__grid .feature:nth-child(3) { transition-delay: 140ms; }
+.features__grid .feature:nth-child(4) { transition-delay: 210ms; }
+
+/* Večji zasloni */
+@media (min-width: 640px) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .free__panel {
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: var(--space-8);
+    text-align: left;
+  }
+
+  .free__price-wrap {
+    align-items: flex-start;
+  }
+
+  .free__body {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .free__body .btn {
+    width: auto;
+  }
+
+  .landing-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .landing-footer__brand {
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 800px) {
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-12);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero__copy {
+    flex: 1 1 55%;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .hero__actions .btn {
+    width: auto;
+    min-width: 200px;
+  }
+
+  .demo {
+    flex: 0 0 360px;
+    width: 360px;
+  }
+}
+
+@media (min-width: 960px) {
+  .features__grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      'f1 f2 f3'
+      'f1 f4 f4';
+  }
+
+  .features__grid .feature:nth-child(1) { grid-area: f1; }
+  .features__grid .feature:nth-child(2) { grid-area: f2; }
+  .features__grid .feature:nth-child(3) { grid-area: f3; }
+  .features__grid .feature:nth-child(4) { grid-area: f4; }
+}
+
+/* Skeletni prikaz ciljne strani med nalaganjem. */

@@ -1,0 +1,193 @@
+/* Polja, napredek, iskanje in stikalo. */
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.field__label {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.field__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.field__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.field__input--area {
+  height: auto;
+  min-height: 96px;
+  padding-top: var(--space-3);
+  line-height: var(--lh-body);
+  resize: vertical;
+}
+
+/* iOS Safari s spletno pisavo (Inter) prikaže pike gesla prevelike.
+   Tam uporabimo sistemsko pisavo, da so pike normalne velikosti. */
+@supports (-webkit-touch-callout: none) {
+  .field__input[type='password'] {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.form-actions .btn {
+  flex: 1;
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--border);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  transition: width 200ms ease-out;
+}
+
+/* Krožni prikaz napredka (junak kompleta). */
+.progress-ring {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+  height: 116px;
+}
+
+.progress-ring__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progress-ring__track {
+  stroke: var(--border);
+}
+
+.progress-ring__bar {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 320ms ease-out, stroke 320ms ease-out;
+}
+
+.progress-ring__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1;
+  color: var(--text);
+}
+
+.progress-ring__unit {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.searchfield {
+  position: relative;
+  margin-bottom: var(--space-3);
+}
+
+.searchfield__icon {
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.searchfield__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-4) 0 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.searchfield__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.searchfield__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--border);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 120ms ease-out;
+}
+
+.switch--on {
+  background-color: var(--accent);
+}
+
+.switch--on .switch__thumb {
+  transform: translateX(20px);
+}

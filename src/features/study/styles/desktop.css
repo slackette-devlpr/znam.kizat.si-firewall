@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Večji zasloni (≥ 960 px) — izboljšana namizna postavitev.
+   Na telefonih in tablicah se videz ne spremeni.
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  /* Vsebina in zgornja vrstica izkoristita širino zaslona. */
+  .app__main,
+  .apptopbar__inner {
+    max-width: 960px;
+  }
+
+  /* Seznami preidejo v dva stolpca. */
+  .decklist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cardlist__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chatlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Kartice v isti vrstici naj bodo enako visoke. */
+  .decklist > li,
+  .chatlist > li {
+    display: flex;
+  }
+
+  .decklist > li > .deckcard,
+  .chatlist > li > .chatitem {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Kazalniki obvladanja (Obvladam / Delno znam / Ne znam) ostanejo
+     vodoravni, le z nekoliko več zraka na širokih zaslonih. */
+  .deck-hero__stats {
+    gap: var(--space-3);
+  }
+
+  .stat {
+    padding: var(--space-3);
+    align-items: center;
+  }
+
+  .stat__label {
+    line-height: 1;
+  }
+
+  /* Pogovor s tutorjem ostane berljivo ozek. */
+  .tutor {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Nastavitve so prijetno ozek stolpec na sredini. */
+  .page-settings {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* Vadba dobi nekoliko več prostora. */
+  .practice {
+    max-width: 640px;
+  }
+}

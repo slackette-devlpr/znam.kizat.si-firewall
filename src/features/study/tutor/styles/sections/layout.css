@@ -1,0 +1,99 @@
+/* Tutor: zgodovina pogovorov, klepet in vnosno polje. */
+
+.tutor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: calc(100dvh - var(--topbar-height) - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+.tutor-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.tutor-view--enter {
+  animation: tutor-enter 250ms ease-out;
+}
+
+.tutor-view--enter-back {
+  animation: tutor-enter-back 250ms ease-out;
+}
+
+@keyframes tutor-enter {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tutor-enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.tutor__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding-bottom: var(--space-6);
+}
+
+.tutor__intro-icon {
+  color: var(--text-secondary);
+}
+
+.tutor__intro-text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+  max-width: 260px;
+}
+
+.tutor__searchfield {
+  margin: 0 2px var(--space-3);
+}
+
+.tutor__history {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-4) 0 calc(var(--space-4) + 48px);
+  overscroll-behavior-y: contain;
+}
+
+/* Gradientni prehod ob spodnjem robu drsne posode (seznam pogovorov in klepet),
+   kjer vsebina postopoma zbledi, da se rob posode ne vidi. Spodnji odmik obeh
+   seznamov je dovolj velik, da se zadnja vrstica popolnoma umakne nad ta prehod. */
+.tutor__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--bg) 60%, transparent) 55%,
+    var(--bg)
+  );
+}
+
+/* Skeletni prikaz pogovorov med nalaganjem zgodovine. */

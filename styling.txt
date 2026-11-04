@@ -1,0 +1,49 @@
+ZNAM (znam.kizat.si) - OSNOVNA VIZUALNA NAVODILA
+================================================
+
+Ta navodila povzemajo skupni vizualni slog aplikacije. Podrobnosti posameznih
+zaslonov in komponent so določene v kodi.
+
+BARVE
+-----
+Uporabljaj CSS spremenljivke iz src/styles/tokens.css.
+
+Svetli način:
+- Ozadje: #FAFAF7; površina: #FFFFFF.
+- Besedilo: #1A1A1A; sekundarno besedilo: #6B6B66; obroba: #E6E6E0.
+- Poudarek: #3B5BFF; mehka podlaga poudarka: #E8ECFF.
+- Uspeh: #2E9E6B; napaka: #D64545.
+
+Temni način:
+- Ozadje: #121212; površina: #1C1C1E.
+- Besedilo: #F2F2F0; sekundarno besedilo: #A0A09A; obroba: #2C2C30.
+- Poudarek: #6B83FF; mehka podlaga poudarka: #1E2440.
+- Uspeh: #4CC38A; napaka: #FF6B6B.
+
+TIPOGRAFIJA
+-----------
+- Naslovi uporabljajo Plus Jakarta Sans, besedilo pa Inter.
+- Osnovno besedilo je 16 px; za sekundarne podatke se uporabljajo manjše
+  velikosti iz tipografske lestvice v tokens.css.
+- Uporabi uteži pisave, ki so že vključene v aplikacijo.
+
+RAZMIKI IN POSTAVITEV
+---------------------
+- Uporabljaj razmikovne spremenljivke iz tokens.css, ki temeljijo na 4 px.
+- Postavitev naj bo prilagodljiva, z zračnimi razmiki in vsebino, prilagojeno
+  širini zaslona.
+- Upoštevaj varna območja mobilnih naprav.
+
+POVRŠINE IN KONTROLE
+--------------------
+- Kartice uporabljajo površinsko barvo, tanko obrobo in zaobljenost 16 px.
+- Vnosna polja uporabljajo zaobljenost 12 px in jasno vidno oznako.
+- Gumbi uporabljajo dosledne primarne, sekundarne, besedilne in nevarne sloge.
+- Fokus tipkovnice mora biti jasno viden.
+
+GIBANJE IN DOSTOPNOST
+---------------------
+- Uporabi kratke, umirjene prehode, ki pomagajo razumeti odziv vmesnika.
+- Upoštevaj sistemsko nastavitev za zmanjšano gibanje.
+- Pomen naj ne bo izražen samo z barvo; za besedilo in ikone uporabi smiselne
+  oznake.

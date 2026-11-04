@@ -1,0 +1,105 @@
+.tutor-composer {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: var(--space-2);
+}
+
+.tutor-composer__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.tutor-composer__attach {
+  flex-shrink: 0;
+}
+
+.tutor-composer__input {
+  flex: 1;
+  min-width: 0;
+  max-height: 160px;
+  padding: var(--space-3) var(--space-1);
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  resize: none;
+}
+
+.tutor-composer__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.tutor-composer__preview {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.tutor-composer__preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 140px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border);
+}
+
+.tutor-composer__remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.tutor-send {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  transition: background-color 120ms ease-out, transform 120ms ease-out,
+    opacity 120ms ease-out;
+}
+
+.tutor-send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .tutor-send:not(:disabled):hover {
+    background-color: var(--accent-hover);
+  }
+}
+
+.tutor-send:not(:disabled):active {
+  background-color: var(--accent-pressed);
+  transform: scale(0.96);
+}
